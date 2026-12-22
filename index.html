@@ -1117,7 +1117,7 @@
   <!-- HERO -->
   <header class="hero" id="heroHeader">
     <div class="hero-top">
-      <h1>장보기 공동 체크리스트 <span class="ver-badge">v1</span></h1>
+      <h1>장보기 공동 체크리스트 <span class="ver-badge">v2</span></h1>
       <div class="hero-actions">
         <button type="button" class="hdr-btn" id="nickBtn" title="내 이름 설정">👤 <span id="nickLabel">이름설정</span></button>
         <button type="button" class="hdr-btn" id="openSyncBtn">☁ 공동편집</button>
@@ -1299,6 +1299,29 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- FIRST-VISIT NICKNAME MODAL -->
+<dialog id="nickDialog" aria-labelledby="nickDialogTitle">
+  <div class="dlg-head">
+    <h2 id="nickDialogTitle">👤 이름 설정</h2>
+    <button type="button" class="dlg-close" data-close="nickDialog" aria-label="닫기">✕</button>
+  </div>
+  <form id="nickForm">
+    <div class="dlg-body">
+      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;line-height:1.5;">
+        누가 어떤 품목을 담았는지 팀원들과 함께 볼 수 있도록 이름을 입력해 주세요.
+      </p>
+      <div class="field" style="margin-bottom:0;">
+        <label for="nickModalInput">내 이름 (닉네임)</label>
+        <input type="text" id="nickModalInput" class="inp" placeholder="예: 아빠, 민수, 지영" maxlength="16" autocomplete="name">
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="nickSkipBtn">건너뛰기</button>
+      <button type="submit" class="btn primary">저장하고 시작</button>
+    </div>
+  </form>
+</dialog>
+
 <!-- TRASH / RESTORE MODAL -->
 <dialog id="trashDialog" aria-labelledby="trashDialogTitle">
   <div class="dlg-head">
@@ -1339,6 +1362,7 @@
   var SYNC_PIN_KEY = 'mart_checklist_gas_pin_v1';
   var SYNC_DISABLED_KEY = 'mart_checklist_gas_disabled_v1';
   var NICK_KEY = 'mart_checklist_nick_v1';
+  var NICK_PROMPTED_KEY = 'mart_checklist_nick_prompted_v1';
   var LAST_SYNC_KEY = 'mart_checklist_last_sync_v1';
   var DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbynMVRRrf2fwQVBNOg57-9tGDe9_BJagvv-jUavf178OpvkvRgqcndwWOmJTYdV1XQS/exec';
 
@@ -2578,15 +2602,33 @@
     syncDialog.showModal();
   }
 
+  var nickDialog = document.getElementById('nickDialog');
+  var nickForm = document.getElementById('nickForm');
+  var nickModalInput = document.getElementById('nickModalInput');
+  var nickSkipBtn = document.getElementById('nickSkipBtn');
+
+  function openNickModal() {
+    nickModalInput.value = getNick();
+    nickDialog.showModal();
+    setTimeout(function () { nickModalInput.focus(); }, 60);
+  }
+
   document.getElementById('openSyncBtn').addEventListener('click', openSyncModal);
-  document.getElementById('nickBtn').addEventListener('click', function () {
-    var cur = getNick();
-    var next = prompt('체크 시 표시할 내 이름을 입력하세요 (예: 아빠, 민수)', cur);
-    if (next !== null) {
-      localStorage.setItem(NICK_KEY, next.trim());
-      updateHeaderAndCounts();
-      showToast(next.trim() ? '이름을 "' + next.trim() + '"(으)로 설정했습니다' : '이름 설정을 해제했습니다');
-    }
+  document.getElementById('nickBtn').addEventListener('click', openNickModal);
+
+  nickForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var val = nickModalInput.value.trim();
+    localStorage.setItem(NICK_KEY, val);
+    localStorage.setItem(NICK_PROMPTED_KEY, '1');
+    updateHeaderAndCounts();
+    nickDialog.close();
+    showToast(val ? '👤 "' + val + '"(으)로 설정했습니다' : '이름 없이 시작합니다');
+  });
+
+  nickSkipBtn.addEventListener('click', function () {
+    localStorage.setItem(NICK_PROMPTED_KEY, '1');
+    nickDialog.close();
   });
 
   syncNowBtn.addEventListener('click', function () { syncCloud(false); });
@@ -2664,7 +2706,7 @@
     });
   });
 
-  [itemDialog, syncDialog, imgDialog, trashDialog].forEach(function (dlg) {
+  [itemDialog, syncDialog, imgDialog, trashDialog, nickDialog].forEach(function (dlg) {
     dlg.addEventListener('click', function (e) {
       if (e.target === dlg) dlg.close();
     });
@@ -2678,6 +2720,11 @@
 
   if (getGasUrl()) {
     syncCloud(true);
+  }
+
+  // Show first-visit nickname modal once if not set yet
+  if (!getNick() && !localStorage.getItem(NICK_PROMPTED_KEY)) {
+    setTimeout(openNickModal, 250);
   }
 
   // Periodic background polling when cloud sync is active and tab is visible
