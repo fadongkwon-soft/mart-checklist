@@ -1007,7 +1007,7 @@
       <div class="panel-inner">
         <div class="tip-card">
           <strong>💡 Team 1 장보기 팁:</strong>
-          고무장갑, 쿠킹호일, 소량 채소(깻잎·고추·마늘·버섯 등), 쌈장/초고추장 같은 양념류와 당일 바로 먹을 회, 얼음 위주로 담으시면 동선이 깔끔합니다.
+          코스트코에서 소량 구매가 어려운 채소·양념·소포장 간식·우유·소량 음료/주류·간편식과 얼음, 생활용품을 한 번에 담으시면 깔끔합니다.
         </div>
         <div id="list-team1"></div>
       </div>
@@ -1017,7 +1017,7 @@
       <div class="panel-inner">
         <div class="tip-card t2">
           <strong>💡 Team 2 장보기 팁:</strong>
-          인원이 많으므로 목살·삼겹살 정육, 맥주(테라), 햇반, 컵라면 박스, 우유/요구르트, 귤/방울토마토는 트레이더스나 코스트코에서 대용량으로 구매하시는 것이 훨씬 유리합니다.
+          코스트코·트레이더스는 소량 구매가 불가하므로 <strong>회·고기(목살/삼겹살)</strong>와 <strong>맥주·위스키·토닉워터·햇반·컵라면·과일 박스</strong> 등 진짜 대용량 필수 품목만 집중 공략합니다.
         </div>
         <div id="list-team2"></div>
       </div>
@@ -1130,7 +1130,7 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'mart_checklist_items_v1';
+  var STORAGE_KEY = 'mart_checklist_items_v2';
   var SYNC_URL_KEY = 'mart_checklist_gas_url_v1';
   var SYNC_PIN_KEY = 'mart_checklist_gas_pin_v1';
   var SYNC_DISABLED_KEY = 'mart_checklist_gas_disabled_v1';
@@ -1138,7 +1138,7 @@
   var LAST_SYNC_KEY = 'mart_checklist_last_sync_v1';
   var DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbynMVRRrf2fwQVBNOg57-9tGDe9_BJagvv-jUavf178OpvkvRgqcndwWOmJTYdV1XQS/exec';
 
-  // ===== INITIAL DATA (2024-12-21 남산농협 하나로마트 영수증 분류) =====
+  // ===== INITIAL DATA (코스트코 대용량 필수 vs 마트 소량/잔잔바리 재분류) =====
   var DEFAULT_ITEMS = [
     // Team 1 - 신선 채소 / 쌈 / 과일 (소량)
     { id: 't1-01', team: 'team1', cat: '신선 채소 / 쌈 / 과일 (소량)', name: '섬초/남해초', qty: '1개', note: '' },
@@ -1152,12 +1152,21 @@
     { id: 't1-09', team: 'team1', cat: '신선 채소 / 쌈 / 과일 (소량)', name: '수입과일(원산지별도표기)', qty: '1개', note: '' },
     { id: 't1-10', team: 'team1', cat: '신선 채소 / 쌈 / 과일 (소량)', name: '명이나물', qty: '1개', note: '' },
 
-    // Team 1 - 간편식 / 반찬 / 수산
-    { id: 't1-11', team: 'team1', cat: '간편식 / 반찬 / 수산', name: '모듬회(수산)', qty: '3개', note: '코스트코/트레이더스에도 모듬회가 있지만, 대용량 구성이므로 소량이나 다양한 어종은 하나로/이마트 추천' },
-    { id: 't1-12', team: 'team1', cat: '간편식 / 반찬 / 수산', name: '곱창전골', qty: '1개', note: '' },
-    { id: 't1-13', team: 'team1', cat: '간편식 / 반찬 / 수산', name: '부대찌개', qty: '1개', note: '' },
-    { id: 't1-14', team: 'team1', cat: '간편식 / 반찬 / 수산', name: '명란한떡갈비 500g', qty: '1개', note: '' },
-    { id: 't1-15', team: 'team1', cat: '간편식 / 반찬 / 수산', name: '국내산천일염 포기김치 1.5kg', qty: '1개', note: '' },
+    // Team 1 - 간편식 / 반찬 / 어묵
+    { id: 't1-12', team: 'team1', cat: '간편식 / 반찬 / 어묵', name: '곱창전골', qty: '1개', note: '' },
+    { id: 't1-13', team: 'team1', cat: '간편식 / 반찬 / 어묵', name: '부대찌개', qty: '1개', note: '' },
+    { id: 't1-14', team: 'team1', cat: '간편식 / 반찬 / 어묵', name: '명란한떡갈비 500g', qty: '1개', note: '' },
+    { id: 't1-15', team: 'team1', cat: '간편식 / 반찬 / 어묵', name: '국내산천일염 포기김치 1.5kg', qty: '1개', note: '' },
+    { id: 't2-04', team: 'team1', cat: '간편식 / 반찬 / 어묵', name: '삼진어묵 딱한끼 사각꼬치 336g', qty: '4개', note: '' },
+
+    // Team 1 - 소량 컵라면 / 간식 / 커피
+    { id: 't2-05', team: 'team1', cat: '소량 컵라면 / 간식 / 커피', name: '짜파게티범벅 (6입)', qty: '1박스', note: '' },
+    { id: 't2-07', team: 'team1', cat: '소량 컵라면 / 간식 / 커피', name: '튀김우동컵 (6입)', qty: '1박스', note: '' },
+    { id: 't2-11', team: 'team1', cat: '소량 컵라면 / 간식 / 커피', name: '카누 미니 콜롬비아 다크 30T', qty: '1개', note: '코스트코는 100T 이상 대용량만 판매해 마트 구매' },
+    { id: 't2-12', team: 'team1', cat: '소량 컵라면 / 간식 / 커피', name: '꼬깔콘 기획 168g', qty: '1개', note: '' },
+    { id: 't2-13', team: 'team1', cat: '소량 컵라면 / 간식 / 커피', name: '오리온 최고스낵 4묶음', qty: '1개', note: '' },
+    { id: 't2-14', team: 'team1', cat: '소량 컵라면 / 간식 / 커피', name: '불멍 머쉬멜로우 400g', qty: '1개', note: '' },
+    { id: 't2-15', team: 'team1', cat: '소량 컵라면 / 간식 / 커피', name: '오리온 오땅 3번들', qty: '1개', note: '' },
 
     // Team 1 - 양념 / 소스 / 김
     { id: 't1-16', team: 'team1', cat: '양념 / 소스 / 김', name: '소문난광천김 15g', qty: '2개', note: '' },
@@ -1166,48 +1175,39 @@
     { id: 't1-19', team: 'team1', cat: '양념 / 소스 / 김', name: '해표 꽃소금 1kg', qty: '1개', note: '' },
     { id: 't1-20', team: 'team1', cat: '양념 / 소스 / 김', name: 'HANARO 고기전용쌈장 450g', qty: '1개', note: '' },
 
-    // Team 1 - 소량 음료 / 주류
-    { id: 't1-21', team: 'team1', cat: '소량 음료 / 주류', name: '밀키스 1.5L', qty: '1개', note: '' },
-    { id: 't1-22', team: 'team1', cat: '소량 음료 / 주류', name: '코카콜라제로 1.5L', qty: '1개', note: '' },
-    { id: 't1-23', team: 'team1', cat: '소량 음료 / 주류', name: '싱그러운생배 1.5L', qty: '1개', note: '' },
-    { id: 't1-24', team: 'team1', cat: '소량 음료 / 주류', name: '비락식혜 1.5L', qty: '1개', note: '' },
-    { id: 't1-25', team: 'team1', cat: '소량 음료 / 주류', name: '서울장수막걸리 750ml', qty: '3병', note: '' },
-    { id: 't1-26', team: 'team1', cat: '소량 음료 / 주류', name: '처음처럼 새로 360ml', qty: '2병', note: '' },
+    // Team 1 - 소량 음료 / 유제품 / 주류
+    { id: 't1-21', team: 'team1', cat: '소량 음료 / 유제품 / 주류', name: '밀키스 1.5L', qty: '1개', note: '' },
+    { id: 't1-22', team: 'team1', cat: '소량 음료 / 유제품 / 주류', name: '코카콜라제로 1.5L', qty: '1개', note: '' },
+    { id: 't1-23', team: 'team1', cat: '소량 음료 / 유제품 / 주류', name: '싱그러운생배 1.5L', qty: '1개', note: '' },
+    { id: 't1-24', team: 'team1', cat: '소량 음료 / 유제품 / 주류', name: '비락식혜 1.5L', qty: '1개', note: '' },
+    { id: 't1-25', team: 'team1', cat: '소량 음료 / 유제품 / 주류', name: '서울장수막걸리 750ml', qty: '3병', note: '' },
+    { id: 't1-26', team: 'team1', cat: '소량 음료 / 유제품 / 주류', name: '처음처럼 새로 360ml', qty: '2병', note: '' },
+    { id: 't2-19', team: 'team1', cat: '소량 음료 / 유제품 / 주류', name: '맛있는우유초코 200ml', qty: '4개', note: '소량 구매' },
+    { id: 't2-20', team: 'team1', cat: '소량 음료 / 유제품 / 주류', name: '맛있는우유딸기 200ml', qty: '2개', note: '소량 구매' },
+    { id: 't2-21', team: 'team1', cat: '소량 음료 / 유제품 / 주류', name: '맛있는우유 200ml', qty: '2개', note: '소량 구매' },
+    { id: 't2-22', team: 'team1', cat: '소량 음료 / 유제품 / 주류', name: '서울우유 요구르트 65ml*20', qty: '1개', note: '' },
 
     // Team 1 - 생활용품 / 기타
     { id: 't1-27', team: 'team1', cat: '생활용품 / 기타', name: '러버랩 히어로 고무장갑 대', qty: '1개', note: '' },
     { id: 't1-28', team: 'team1', cat: '생활용품 / 기타', name: '메이그린쿠킹호일 25cm*10m', qty: '1개', note: '' },
     { id: 't1-29', team: 'team1', cat: '생활용품 / 기타', name: '조각얼음 2.5kg', qty: '2개', note: '당일 이동 및 녹음 방지를 위해 최종 마트에서 구매 추천' },
 
-    // Team 2 - 정육 (핵심)
-    { id: 't2-01', team: 'team2', cat: '정육 (핵심)', name: '목우촌 목살 (구이용/수육용)', qty: '2팩', note: '' },
-    { id: 't2-02', team: 'team2', cat: '정육 (핵심)', name: '돈육 삼겹살 (구이용/수육용)', qty: '1팩', note: '' },
-    { id: 't2-03', team: 'team2', cat: '정육 (핵심)', name: '삼겹살 (냉장/국내산)', qty: '1팩', note: '' },
+    // Team 2 - 정육 / 수산 (핵심)
+    { id: 't1-11', team: 'team2', cat: '정육 / 수산 (핵심)', name: '모듬회(수산)', qty: '3개', note: '코스트코/트레이더스 대용량 모듬회·연어 추천' },
+    { id: 't2-01', team: 'team2', cat: '정육 / 수산 (핵심)', name: '목우촌 목살 (구이용/수육용)', qty: '2팩', note: '' },
+    { id: 't2-02', team: 'team2', cat: '정육 / 수산 (핵심)', name: '돈육 삼겹살 (구이용/수육용)', qty: '1팩', note: '' },
+    { id: 't2-03', team: 'team2', cat: '정육 / 수산 (핵심)', name: '삼겹살 (냉장/국내산)', qty: '1팩', note: '' },
 
-    // Team 2 - 컵라면 / 즉석밥 / 어묵 (묶음·대용량)
-    { id: 't2-04', team: 'team2', cat: '컵라면 / 즉석밥 / 어묵 (묶음·대용량)', name: '삼진어묵 딱한끼 사각꼬치 336g', qty: '4개', note: '' },
-    { id: 't2-05', team: 'team2', cat: '컵라면 / 즉석밥 / 어묵 (묶음·대용량)', name: '짜파게티범벅 (6입)', qty: '1박스', note: '' },
-    { id: 't2-06', team: 'team2', cat: '컵라면 / 즉석밥 / 어묵 (묶음·대용량)', name: '육개장사발면 (6입)', qty: '2박스', note: '' },
-    { id: 't2-07', team: 'team2', cat: '컵라면 / 즉석밥 / 어묵 (묶음·대용량)', name: '튀김우동컵 (6입)', qty: '1박스', note: '' },
-    { id: 't2-08', team: 'team2', cat: '컵라면 / 즉석밥 / 어묵 (묶음·대용량)', name: 'CJ 햇반 130g 작은공기 (12입)', qty: '1박스', note: '' },
+    // Team 2 - 대용량 주류 / 음료 (박스·멀티팩)
+    { id: 't2-16', team: 'team2', cat: '대용량 주류 / 음료 (박스·멀티팩)', name: '테라 453ml*8캔', qty: '3팩 (총 24캔)', note: '' },
+    { id: 't2-17', team: 'team2', cat: '대용량 주류 / 음료 (박스·멀티팩)', name: '토닉워터 300ml', qty: '9개', note: '트레이더스/코스트코 박스 단위 구매 추천' },
+    { id: 't2-18', team: 'team2', cat: '대용량 주류 / 음료 (박스·멀티팩)', name: '랭스 700ml', qty: '2병', note: '' },
 
-    // Team 2 - 대용량 과일 / 간식 / 커피
-    { id: 't2-09', team: 'team2', cat: '대용량 과일 / 간식 / 커피', name: '감귤', qty: '1박스', note: '' },
-    { id: 't2-10', team: 'team2', cat: '대용량 과일 / 간식 / 커피', name: '대추방울토마토', qty: '1팩', note: '' },
-    { id: 't2-11', team: 'team2', cat: '대용량 과일 / 간식 / 커피', name: '카누 미니 콜롬비아 다크 30T', qty: '1개', note: '코코/트레이더스는 보통 100T 이상 대용량' },
-    { id: 't2-12', team: 'team2', cat: '대용량 과일 / 간식 / 커피', name: '꼬깔콘 기획 168g', qty: '1개', note: '' },
-    { id: 't2-13', team: 'team2', cat: '대용량 과일 / 간식 / 커피', name: '오리온 최고스낵 4묶음', qty: '1개', note: '' },
-    { id: 't2-14', team: 'team2', cat: '대용량 과일 / 간식 / 커피', name: '불멍 머쉬멜로우 400g', qty: '1개', note: '' },
-    { id: 't2-15', team: 'team2', cat: '대용량 과일 / 간식 / 커피', name: '오리온 오땅 3번들', qty: '1개', note: '' },
-
-    // Team 2 - 대용량 음료 / 유제품 / 주류
-    { id: 't2-16', team: 'team2', cat: '대용량 음료 / 유제품 / 주류', name: '테라 453ml*8캔', qty: '3팩 (총 24캔)', note: '' },
-    { id: 't2-17', team: 'team2', cat: '대용량 음료 / 유제품 / 주류', name: '토닉워터 300ml', qty: '9개', note: '트레이더스/코스트코 박스 단위 구매 추천' },
-    { id: 't2-18', team: 'team2', cat: '대용량 음료 / 유제품 / 주류', name: '랭스 700ml', qty: '2병', note: '' },
-    { id: 't2-19', team: 'team2', cat: '대용량 음료 / 유제품 / 주류', name: '맛있는우유초코 200ml', qty: '4개', note: '' },
-    { id: 't2-20', team: 'team2', cat: '대용량 음료 / 유제품 / 주류', name: '맛있는우유딸기 200ml', qty: '2개', note: '' },
-    { id: 't2-21', team: 'team2', cat: '대용량 음료 / 유제품 / 주류', name: '맛있는우유 200ml', qty: '2개', note: '' },
-    { id: 't2-22', team: 'team2', cat: '대용량 음료 / 유제품 / 주류', name: '서울우유 요구르트 65ml*20', qty: '1개', note: '' }
+    // Team 2 - 대용량 즉석밥 / 컵라면 / 과일 (박스)
+    { id: 't2-08', team: 'team2', cat: '대용량 즉석밥 / 컵라면 / 과일 (박스)', name: 'CJ 햇반 130g 작은공기 (12입)', qty: '1박스', note: '' },
+    { id: 't2-06', team: 'team2', cat: '대용량 즉석밥 / 컵라면 / 과일 (박스)', name: '육개장사발면 (6입)', qty: '2박스', note: '' },
+    { id: 't2-09', team: 'team2', cat: '대용량 즉석밥 / 컵라면 / 과일 (박스)', name: '감귤', qty: '1박스', note: '' },
+    { id: 't2-10', team: 'team2', cat: '대용량 즉석밥 / 컵라면 / 과일 (박스)', name: '대추방울토마토', qty: '1팩', note: '코스트코/트레이더스 대용량 팩' }
   ];
 
   // Apps Script template for 1-minute Google Sheets real-time sync
