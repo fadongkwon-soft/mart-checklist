@@ -140,6 +140,21 @@
     line-height: 1.2;
     margin-bottom: 0;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ver-badge {
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: #FFFFFF;
+    line-height: 1.2;
   }
 
   .hero-sub {
@@ -1102,7 +1117,7 @@
   <!-- HERO -->
   <header class="hero" id="heroHeader">
     <div class="hero-top">
-      <h1>장보기 공동 체크리스트</h1>
+      <h1>장보기 공동 체크리스트 <span class="ver-badge">v1</span></h1>
       <div class="hero-actions">
         <button type="button" class="hdr-btn" id="nickBtn" title="내 이름 설정">👤 <span id="nickLabel">이름설정</span></button>
         <button type="button" class="hdr-btn" id="openSyncBtn">☁ 공동편집</button>
