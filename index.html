@@ -1148,7 +1148,7 @@
   <!-- HERO -->
   <header class="hero" id="heroHeader">
     <div class="hero-top">
-      <h1>장보기 공동 체크리스트 <span class="ver-badge">v4</span></h1>
+      <h1>장보기 공동 체크리스트 <span class="ver-badge">v5</span></h1>
       <div class="hero-actions">
         <button type="button" class="hdr-btn" id="nickBtn" title="가족 선택">👤 <span id="nickLabel">가족선택</span></button>
       </div>
@@ -2096,8 +2096,8 @@
         if (it.qty) html += '<span class="item-qty">' + esc(it.qty) + '</span>';
         html += '</span>';
         if (it.note) html += '<span class="item-note" style="display:block;">※ ' + esc(it.note) + '</span>';
-        if (it.updatedBy) {
-          html += '<span class="item-meta"><span class="by-tag">' + (it.checked ? '✓ ' : '✎ ') + esc(it.updatedBy) + '</span></span>';
+        if (it.checked && it.updatedBy) {
+          html += '<span class="item-meta"><span class="by-tag">✓ ' + esc(it.updatedBy) + '</span></span>';
         }
         html += '</span></label>';
         if (media && media.img) {
@@ -2395,7 +2395,7 @@
     var item = state.items.find(function (x) { return x.id === id; });
     if (!item) return;
     item.checked = cb.checked;
-    item.updatedBy = getNick();
+    item.updatedBy = cb.checked ? getNick() : '';
     item.updatedAt = new Date().toISOString();
     item.dirty = true;
     saveItems();
