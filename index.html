@@ -1133,8 +1133,10 @@
   var STORAGE_KEY = 'mart_checklist_items_v1';
   var SYNC_URL_KEY = 'mart_checklist_gas_url_v1';
   var SYNC_PIN_KEY = 'mart_checklist_gas_pin_v1';
+  var SYNC_DISABLED_KEY = 'mart_checklist_gas_disabled_v1';
   var NICK_KEY = 'mart_checklist_nick_v1';
   var LAST_SYNC_KEY = 'mart_checklist_last_sync_v1';
+  var DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbynMVRRrf2fwQVBNOg57-9tGDe9_BJagvv-jUavf178OpvkvRgqcndwWOmJTYdV1XQS/exec';
 
   // ===== INITIAL DATA (2024-12-21 남산농협 하나로마트 영수증 분류) =====
   var DEFAULT_ITEMS = [
@@ -1378,7 +1380,8 @@
   }
 
   function getGasUrl() {
-    return (localStorage.getItem(SYNC_URL_KEY) || '').trim();
+    if (localStorage.getItem(SYNC_DISABLED_KEY) === '1') return '';
+    return (localStorage.getItem(SYNC_URL_KEY) || DEFAULT_GAS_URL || '').trim();
   }
 
   function getGasPin() {
@@ -1469,6 +1472,7 @@
     var changedUrl = false;
 
     if (syncParam && /^https:\/\/script\.google\.com\/macros\/s\//.test(syncParam)) {
+      localStorage.removeItem(SYNC_DISABLED_KEY);
       localStorage.setItem(SYNC_URL_KEY, syncParam.trim());
       if (pinParam !== null) localStorage.setItem(SYNC_PIN_KEY, pinParam.trim());
       showToast('☁ 팀 공동편집 링크가 자동 연결되었습니다!');
@@ -1976,12 +1980,16 @@
     copyToClipboard(lines.join('\n'), '남은 목록');
   });
 
-  // Share button: if cloud sync connected, copy invite link; else copy snapshot link
+  // Share button: if using built-in default URL, share clean short URL; if custom URL, include invite params
   shareBtn.addEventListener('click', function () {
     var url = getGasUrl();
     var base = window.location.origin + window.location.pathname;
     if (url) {
       var pin = getGasPin();
+      if (url === DEFAULT_GAS_URL && !pin) {
+        copyToClipboard(base, '실시간 공동편집 링크');
+        return;
+      }
       var invite = base + '?sync=' + encodeURIComponent(url) + (pin ? '&pin=' + encodeURIComponent(pin) : '');
       copyToClipboard(invite, '실시간 공동편집 초대 링크');
       return;
@@ -2039,6 +2047,7 @@
       showToast('https://script.google.com/macros/s/.../exec 형식으로 입력해 주세요');
       return;
     }
+    localStorage.removeItem(SYNC_DISABLED_KEY);
     localStorage.setItem(SYNC_URL_KEY, url);
     localStorage.setItem(SYNC_PIN_KEY, pin);
     disconnectSyncBtn.hidden = false;
@@ -2060,6 +2069,7 @@
 
   disconnectSyncBtn.addEventListener('click', function () {
     if (!confirm('실시간 구글 시트 연결을 해제할까요? (로컬 데이터는 유지됩니다)')) return;
+    localStorage.setItem(SYNC_DISABLED_KEY, '1');
     localStorage.removeItem(SYNC_URL_KEY);
     localStorage.removeItem(SYNC_PIN_KEY);
     state.syncStatus = 'local';
