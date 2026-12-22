@@ -677,6 +677,55 @@
     color: var(--text);
   }
 
+  .item-thumb-btn {
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .item-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .item-row.checked .item-thumb-btn img {
+    opacity: 0.45;
+    filter: grayscale(40%);
+  }
+
+  .item-ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--t2);
+    text-decoration: none;
+    margin-top: 4px;
+  }
+
+  .item-ext-link:hover {
+    text-decoration: underline;
+  }
+
+  .lightbox-img {
+    width: 100%;
+    max-height: 58dvh;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #F4F6F6;
+    display: block;
+  }
+
   .empty-state {
     text-align: center;
     padding: 36px 16px;
@@ -944,7 +993,7 @@
   <!-- HERO -->
   <header class="hero" id="heroHeader">
     <div class="hero-top">
-      <span class="hero-badge">🧾 남산농협 영수증 기준 · 51개 품목</span>
+      <span class="hero-badge">🧾 코스트코 실판매 기준 · 52개 품목</span>
       <div class="hero-actions">
         <button type="button" class="hdr-btn" id="nickBtn" title="내 이름 설정">👤 <span id="nickLabel">이름설정</span></button>
         <button type="button" class="hdr-btn" id="openSyncBtn">☁ 공동편집</button>
@@ -1126,11 +1175,27 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- IMAGE LIGHTBOX MODAL -->
+<dialog id="imgDialog" aria-labelledby="imgDialogTitle">
+  <div class="dlg-head">
+    <h2 id="imgDialogTitle">상품 사진</h2>
+    <button type="button" class="dlg-close" data-close="imgDialog" aria-label="닫기">✕</button>
+  </div>
+  <div class="dlg-body" style="text-align:center;">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" referrerpolicy="no-referrer">
+    <p id="lightboxNote" style="font-size:0.82rem;color:var(--muted);margin-top:10px;text-align:left;"></p>
+  </div>
+  <div class="dlg-foot">
+    <a id="lightboxLink" class="btn primary" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">코코달인에서 가격·할인 보기 ↗</a>
+    <button type="button" class="btn" data-close="imgDialog" style="flex:0 0 84px;">닫기</button>
+  </div>
+</dialog>
+
 <script>
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'mart_checklist_items_v2';
+  var STORAGE_KEY = 'mart_checklist_items_v3';
   var SYNC_URL_KEY = 'mart_checklist_gas_url_v1';
   var SYNC_PIN_KEY = 'mart_checklist_gas_pin_v1';
   var SYNC_DISABLED_KEY = 'mart_checklist_gas_disabled_v1';
@@ -1192,23 +1257,76 @@
     { id: 't1-28', team: 'team1', cat: '생활용품 / 기타', name: '메이그린쿠킹호일 25cm*10m', qty: '1개', note: '' },
     { id: 't1-29', team: 'team1', cat: '생활용품 / 기타', name: '조각얼음 2.5kg', qty: '2개', note: '당일 이동 및 녹음 방지를 위해 최종 마트에서 구매 추천' },
 
-    // Team 2 - 정육 / 수산 (핵심)
-    { id: 't1-11', team: 'team2', cat: '정육 / 수산 (핵심)', name: '모듬회(수산)', qty: '3개', note: '코스트코/트레이더스 대용량 모듬회·연어 추천' },
-    { id: 't2-01', team: 'team2', cat: '정육 / 수산 (핵심)', name: '목우촌 목살 (구이용/수육용)', qty: '2팩', note: '' },
-    { id: 't2-02', team: 'team2', cat: '정육 / 수산 (핵심)', name: '돈육 삼겹살 (구이용/수육용)', qty: '1팩', note: '' },
-    { id: 't2-03', team: 'team2', cat: '정육 / 수산 (핵심)', name: '삼겹살 (냉장/국내산)', qty: '1팩', note: '' },
+    // Team 2 - 정육 / 수산 (핵심 · 코스트코 실판매)
+    { id: 't1-11', team: 'team2', cat: '정육 / 수산 (핵심)', name: '코스트코 모둠회 (KG당 단가)', qty: '1~2팩', note: '코스트코 수산 대용량 모둠회 (광어·연어 등)' },
+    { id: 't2-23', team: 'team2', cat: '정육 / 수산 (핵심)', name: '노르웨이 생연어 양식 (KG당 단가)', qty: '1팩 (선택)', note: '참고가 약 39,990~45,990원/kg · 회 추가 시 추천' },
+    { id: 't2-01', team: 'team2', cat: '정육 / 수산 (핵심)', name: '국산 냉장돈육 목심 로스용', qty: '1~2팩', note: '코스트코 정육 구이용 목살' },
+    { id: 't2-02', team: 'team2', cat: '정육 / 수산 (핵심)', name: '미국산 냉장돈육 삼겹살 구이용 (2.5KG)', qty: '1팩', note: '참고가 약 39,490원 · 대용량 가성비 구이/수육용' },
+    { id: 't2-03', team: 'team2', cat: '정육 / 수산 (핵심)', name: '국산 냉장돈육 삼겹살 (KG당 단가)', qty: '1팩', note: '참고가 약 22,490~29,490원/kg' },
 
     // Team 2 - 대용량 주류 / 음료 (박스·멀티팩)
-    { id: 't2-16', team: 'team2', cat: '대용량 주류 / 음료 (박스·멀티팩)', name: '테라 453ml*8캔', qty: '3팩 (총 24캔)', note: '' },
-    { id: 't2-17', team: 'team2', cat: '대용량 주류 / 음료 (박스·멀티팩)', name: '토닉워터 300ml', qty: '9개', note: '트레이더스/코스트코 박스 단위 구매 추천' },
-    { id: 't2-18', team: 'team2', cat: '대용량 주류 / 음료 (박스·멀티팩)', name: '랭스 700ml', qty: '2병', note: '' },
+    { id: 't2-16', team: 'team2', cat: '대용량 주류 / 음료 (박스·멀티팩)', name: 'CASS 캔맥주 472ML × 20캔', qty: '1박스 (20캔)', note: '참고가 약 27,990~29,990원 · 코스트코 대용량 맥주 박스' },
+    { id: 't2-17', team: 'team2', cat: '대용량 주류 / 음료 (박스·멀티팩)', name: '하이트진로 토닉워터 플레인 600ML × 15PET', qty: '1박스 (15병)', note: '참고가 약 10,990~14,490원 · 하이볼용 대용량 박스' },
+    { id: 't2-18', team: 'team2', cat: '대용량 주류 / 음료 (박스·멀티팩)', name: 'JIM BEAM 버번위스키 1L', qty: '1~2병', note: '참고가 약 24,990~35,490원 · 하이볼용 (BELL\'S 스카치 1L 약 13,590~20,990원 대체 가능)' },
 
     // Team 2 - 대용량 즉석밥 / 컵라면 / 과일 (박스)
-    { id: 't2-08', team: 'team2', cat: '대용량 즉석밥 / 컵라면 / 과일 (박스)', name: 'CJ 햇반 130g 작은공기 (12입)', qty: '1박스', note: '' },
-    { id: 't2-06', team: 'team2', cat: '대용량 즉석밥 / 컵라면 / 과일 (박스)', name: '육개장사발면 (6입)', qty: '2박스', note: '' },
-    { id: 't2-09', team: 'team2', cat: '대용량 즉석밥 / 컵라면 / 과일 (박스)', name: '감귤', qty: '1박스', note: '' },
-    { id: 't2-10', team: 'team2', cat: '대용량 즉석밥 / 컵라면 / 과일 (박스)', name: '대추방울토마토', qty: '1팩', note: '코스트코/트레이더스 대용량 팩' }
+    { id: 't2-08', team: 'team2', cat: '대용량 즉석밥 / 컵라면 / 과일 (박스)', name: 'CJ 햇반 이천쌀밥 210G × 18입', qty: '1박스 (18개)', note: '참고가 약 15,990~22,490원 · 코스트코 대표 햇반 박스' },
+    { id: 't2-06', team: 'team2', cat: '대용량 즉석밥 / 컵라면 / 과일 (박스)', name: '농심 육개장 사발면 86G × 24입', qty: '1박스 (24개)', note: '참고가 약 14,790~21,790원 · 대용량 24입 박스' },
+    { id: 't2-09', team: 'team2', cat: '대용량 즉석밥 / 컵라면 / 과일 (박스)', name: '황금향 / 제주 천혜향 (3KG 박스)', qty: '1박스 (3kg)', note: '참고가 약 22,390~27,990원 · 겨울 시즌 감귤류 3kg 박스' },
+    { id: 't2-10', team: 'team2', cat: '대용량 즉석밥 / 컵라면 / 과일 (박스)', name: '미니 대추토마토 (1.5KG)', qty: '1팩 (1.5kg)', note: '참고가 약 11,990원 · 국내산 대용량 팩' }
   ];
+
+  // Real Costco product photos & cocodalin detail links (mapped by item ID)
+  var PRODUCT_MEDIA = {
+    't1-11': {
+      img: 'https://image.cocodalin.com/product/md/%EB%AA%A8%EB%91%A0%ED%9A%8C%20%EC%9B%90%EC%82%B0%EC%A7%80_%EB%B3%84%EB%8F%84%ED%91%9C%EA%B8%B0%20KG%EB%8B%B9%20%EB%8B%A8%EA%B0%80.jpg',
+      link: 'https://www.cocodalin.com/product/9132'
+    },
+    't2-23': {
+      img: 'https://image.cocodalin.com/product/md/%EC%97%B0%EC%96%B4%20(%EC%96%91%EC%8B%9D)%20%EC%9B%90%EC%82%B0%EC%A7%80_%EB%85%B8%EB%A5%B4%EC%9B%A8%EC%9D%B4%20KG%EB%8B%B9%EB%8B%A8%EA%B0%80.jpg',
+      link: 'https://www.cocodalin.com/product/1924'
+    },
+    't2-01': {
+      img: 'https://image.cocodalin.com/product/md/%EB%B6%80%EC%9C%84%EB%AA%85_%EB%AA%A9%EC%8B%AC%20%EB%A1%9C%EC%8A%A4%EC%9A%A9%20%EC%9B%90%EC%82%B0%EC%A7%80_%EA%B5%AD%EC%82%B0%EB%83%89%EC%9E%A5%EB%8F%88%EC%9C%A1.jpg',
+      link: 'https://www.cocodalin.com/product/2715'
+    },
+    't2-02': {
+      img: 'https://image.cocodalin.com/product/md/%EB%B6%80%EC%9C%84%EB%AA%85__%EC%82%BC%EA%B2%B9%EC%82%B4_%EB%A1%9C%EC%8A%A4%EC%9A%A9_%EC%9B%90%EC%82%B0%EC%A7%80_%EB%AF%B8%EA%B5%AD%EB%83%89%EC%9E%A5%EB%8F%88%EC%9C%A1.jpg',
+      link: 'https://www.cocodalin.com/product/3575'
+    },
+    't2-03': {
+      img: 'https://image.cocodalin.com/product/md/%EB%B6%80%EC%9C%84%EB%AA%85_%EC%82%BC%EA%B2%B9%EC%82%B4%20%EC%9B%90%EC%82%B0%EC%A7%80_%EA%B5%AD%EC%82%B0%EB%83%89%EC%9E%A5%EB%8F%88%EC%9C%A1%20KG%EB%8B%B9%EB%8B%A8%EA%B0%80.jpg',
+      link: 'https://www.cocodalin.com/product/3840'
+    },
+    't2-16': {
+      img: 'https://image.cocodalin.com/product/md/CASS%20%EC%BA%94%EB%A7%A5%EC%A3%BC%20472ML%20X%2020%EC%BA%94.jpg',
+      link: 'https://www.cocodalin.com/product/11238'
+    },
+    't2-17': {
+      img: 'https://image.cocodalin.com/product/md/%ED%95%98%EC%9D%B4%ED%8A%B8%EC%A7%84%EB%A1%9C%20%ED%86%A0%EB%8B%89%EC%9B%8C%ED%84%B0%20%ED%94%8C%EB%A0%88%EC%9D%B8%20600ML%20X%2015PET.jpg',
+      link: 'https://www.cocodalin.com/product/5318'
+    },
+    't2-18': {
+      img: 'https://image.cocodalin.com/product/md/JIM%20BEAM%20%EB%B2%84%EB%B2%88%EC%9C%84%EC%8A%A4%ED%82%A4%201L.jpg',
+      link: 'https://www.cocodalin.com/product/9509'
+    },
+    't2-08': {
+      img: 'https://image.cocodalin.com/product/md/%ED%96%87%EB%B0%98%EC%9D%B4%EC%B2%9C%EC%8C%80%EB%B0%A5210G_X_18.jpg',
+      link: 'https://www.cocodalin.com/product/654'
+    },
+    't2-06': {
+      img: 'https://image.cocodalin.com/product/md/%EB%86%8D%EC%8B%AC%EC%9C%A1%EA%B0%9C%EC%9E%A5%EC%82%AC%EB%B0%9C%EB%A9%B486GX24.jpg',
+      link: 'https://www.cocodalin.com/product/358'
+    },
+    't2-09': {
+      img: 'https://image.cocodalin.com/product/md/%ED%99%A9%EA%B8%88%ED%96%A5(3KG)%20%EC%9B%90%EC%82%B0%EC%A7%80_%EA%B5%AD%EB%82%B4%EC%82%B0.jpg',
+      link: 'https://www.cocodalin.com/product/8361'
+    },
+    't2-10': {
+      img: 'https://image.cocodalin.com/product/md/%EB%AF%B8%EB%8B%88%20%EB%8C%80%EC%B6%94%ED%86%A0%EB%A7%88%ED%86%A0_2_2KG.jpg',
+      link: 'https://www.cocodalin.com/product/2671'
+    }
+  };
 
   // Apps Script template for 1-minute Google Sheets real-time sync
   var GAS_TEMPLATE = [
@@ -1607,6 +1725,7 @@
       html += '<ul class="item-list">';
 
       rows.forEach(function (it) {
+        var media = PRODUCT_MEDIA[it.id] || null;
         html += '<li class="item-row' + (it.checked ? ' checked' : '') + '" data-id="' + esc(it.id) + '">';
         html += '<label class="item-check-label">';
         html += '<input type="checkbox" class="item-checkbox" data-toggle="' + esc(it.id) + '"' + (it.checked ? ' checked' : '') + '>';
@@ -1620,6 +1739,10 @@
           html += '<span class="item-meta"><span class="by-tag">' + (it.checked ? '✓ ' : '✎ ') + esc(it.updatedBy) + '</span></span>';
         }
         html += '</span></label>';
+        if (media && media.img) {
+          html += '<button type="button" class="item-thumb-btn" data-zoom="' + esc(it.id) + '" aria-label="' + esc(it.name) + ' 사진 크게 보기">' +
+            '<img src="' + esc(media.img) + '" alt="' + esc(it.name) + '" loading="lazy" referrerpolicy="no-referrer"></button>';
+        }
         html += '<button type="button" class="item-edit-btn" data-edit="' + esc(it.id) + '">수정</button>';
         html += '</li>';
       });
@@ -1767,8 +1890,34 @@
     });
   }
 
+  var imgDialog = document.getElementById('imgDialog');
+  var imgDialogTitle = document.getElementById('imgDialogTitle');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxNote = document.getElementById('lightboxNote');
+  var lightboxLink = document.getElementById('lightboxLink');
+
   // ===== ITEM INTERACTIONS =====
   function handleListClick(e) {
+    var zoomBtn = e.target.closest('[data-zoom]');
+    if (zoomBtn) {
+      var id = zoomBtn.dataset.zoom;
+      var it = state.items.find(function (x) { return x.id === id; });
+      var media = PRODUCT_MEDIA[id];
+      if (it && media) {
+        imgDialogTitle.textContent = it.name;
+        lightboxImg.src = media.img;
+        lightboxImg.alt = it.name;
+        lightboxNote.textContent = (it.qty ? '[' + it.qty + '] ' : '') + (it.note || '');
+        if (media.link) {
+          lightboxLink.href = media.link;
+          lightboxLink.hidden = false;
+        } else {
+          lightboxLink.hidden = true;
+        }
+        imgDialog.showModal();
+      }
+      return;
+    }
     var editBtn = e.target.closest('[data-edit]');
     if (editBtn) {
       openItemModal(editBtn.dataset.edit);
@@ -2105,7 +2254,7 @@
     });
   });
 
-  [itemDialog, syncDialog].forEach(function (dlg) {
+  [itemDialog, syncDialog, imgDialog].forEach(function (dlg) {
     dlg.addEventListener('click', function (e) {
       if (e.target === dlg) dlg.close();
     });
