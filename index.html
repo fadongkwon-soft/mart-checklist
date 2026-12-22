@@ -734,8 +734,8 @@
 
   .item-thumb-btn {
     flex-shrink: 0;
-    width: 58px;
-    height: 58px;
+    width: 46px;
+    height: 46px;
     border-radius: 10px;
     border: 1px solid var(--border);
     background: #FFFFFF;
@@ -1332,53 +1332,213 @@
 
   // Real Costco product photos & cocodalin detail links (mapped by item ID)
   var PRODUCT_MEDIA = {
-    't1-11': {
-      img: 'https://image.cocodalin.com/product/md/%EB%AA%A8%EB%91%A0%ED%9A%8C%20%EC%9B%90%EC%82%B0%EC%A7%80_%EB%B3%84%EB%8F%84%ED%91%9C%EA%B8%B0%20KG%EB%8B%B9%20%EB%8B%A8%EA%B0%80.jpg',
-      link: 'https://www.cocodalin.com/product/9132'
+    "t1-01": {
+      "img": "https://image.cocodalin.com/product/md/%EC%98%81%ED%95%B4%20%EC%8B%9C%EA%B8%88%EC%B9%98%20(900G)%20%EC%9B%90%EC%82%B0%EC%A7%80_%20%EA%B5%AD%EB%82%B4%EC%82%B0.jpg",
+      "link": ""
     },
-    't2-23': {
-      img: 'https://image.cocodalin.com/product/md/%EC%97%B0%EC%96%B4%20(%EC%96%91%EC%8B%9D)%20%EC%9B%90%EC%82%B0%EC%A7%80_%EB%85%B8%EB%A5%B4%EC%9B%A8%EC%9D%B4%20KG%EB%8B%B9%EB%8B%A8%EA%B0%80.jpg',
-      link: 'https://www.cocodalin.com/product/1924'
+    "t1-03": {
+      "img": "https://image.cocodalin.com/product/md/%EB%AC%B4%EB%86%8D%EC%95%BD%20%EC%83%88%EC%86%A1%EC%9D%B4%EB%B2%84%EC%84%AF%20(900G)%20%EC%9B%90%EC%82%B0%EC%A7%80%20_%20%EA%B5%AD%EB%82%B4%EC%82%B0.jpg",
+      "link": ""
     },
-    't2-01': {
-      img: 'https://image.cocodalin.com/product/md/%EB%B6%80%EC%9C%84%EB%AA%85_%EB%AA%A9%EC%8B%AC%20%EB%A1%9C%EC%8A%A4%EC%9A%A9%20%EC%9B%90%EC%82%B0%EC%A7%80_%EA%B5%AD%EC%82%B0%EB%83%89%EC%9E%A5%EB%8F%88%EC%9C%A1.jpg',
-      link: 'https://www.cocodalin.com/product/2715'
+    "t1-04": {
+      "img": "https://image.cocodalin.com/product/md/%EC%96%91%EC%86%A1%EC%9D%B4%20%EB%B2%84%EC%84%AF%20(500G)%20%EC%9B%90%EC%82%B0%EC%A7%80_%EA%B5%AD%EB%82%B4%EC%82%B0.jpg",
+      "link": ""
     },
-    't2-02': {
-      img: 'https://image.cocodalin.com/product/md/%EB%B6%80%EC%9C%84%EB%AA%85__%EC%82%BC%EA%B2%B9%EC%82%B4_%EB%A1%9C%EC%8A%A4%EC%9A%A9_%EC%9B%90%EC%82%B0%EC%A7%80_%EB%AF%B8%EA%B5%AD%EB%83%89%EC%9E%A5%EB%8F%88%EC%9C%A1.jpg',
-      link: 'https://www.cocodalin.com/product/3575'
+    "t1-07": {
+      "img": "https://image.cocodalin.com/product/md/%EA%B9%90%EB%A7%88%EB%8A%98%20(1.5KG)%20%EC%9B%90%EC%82%B0%EC%A7%80%20_%20%EA%B5%AD%EB%82%B4%EC%82%B0.jpg",
+      "link": ""
     },
-    't2-03': {
-      img: 'https://image.cocodalin.com/product/md/%EB%B6%80%EC%9C%84%EB%AA%85_%EC%82%BC%EA%B2%B9%EC%82%B4%20%EC%9B%90%EC%82%B0%EC%A7%80_%EA%B5%AD%EC%82%B0%EB%83%89%EC%9E%A5%EB%8F%88%EC%9C%A1%20KG%EB%8B%B9%EB%8B%A8%EA%B0%80.jpg',
-      link: 'https://www.cocodalin.com/product/3840'
+    "t1-08": {
+      "img": "https://image.cocodalin.com/product/md/%ED%98%B8%EB%B0%95%EA%B3%A0%EA%B5%AC%EB%A7%88%20(2KG)%20%EC%9B%90%EC%82%B0%EC%A7%80%20_%20%EA%B5%AD%EB%82%B4.jpg",
+      "link": ""
     },
-    't2-16': {
-      img: 'https://image.cocodalin.com/product/md/CASS%20%EC%BA%94%EB%A7%A5%EC%A3%BC%20472ML%20X%2020%EC%BA%94.jpg',
-      link: 'https://www.cocodalin.com/product/11238'
+    "t1-09": {
+      "img": "https://image.cocodalin.com/product/md/M%20PARK%20%EA%B3%A0%EB%8B%B9%EB%8F%84%EC%98%A4%EB%A0%8C%EC%A7%803.5KG%20%EC%9B%90%EC%82%B0%EC%A7%80%20_%20%EB%AF%B8%EA%B5%AD.jpg",
+      "link": ""
     },
-    't2-17': {
-      img: 'https://image.cocodalin.com/product/md/%ED%95%98%EC%9D%B4%ED%8A%B8%EC%A7%84%EB%A1%9C%20%ED%86%A0%EB%8B%89%EC%9B%8C%ED%84%B0%20%ED%94%8C%EB%A0%88%EC%9D%B8%20600ML%20X%2015PET.jpg',
-      link: 'https://www.cocodalin.com/product/5318'
+    "t1-12": {
+      "img": "https://image.cocodalin.com/product/md/%EA%B6%81%20%EC%86%8C%EA%B3%B1%EC%B0%BD%EC%A0%84%EA%B3%A8%201820G%20(%EC%86%8C%EC%8A%A4%ED%8F%AC%ED%95%A8).jpg",
+      "link": ""
     },
-    't2-18': {
-      img: 'https://image.cocodalin.com/product/md/JIM%20BEAM%20%EB%B2%84%EB%B2%88%EC%9C%84%EC%8A%A4%ED%82%A4%201L.jpg',
-      link: 'https://www.cocodalin.com/product/9509'
+    "t1-13": {
+      "img": "https://image.cocodalin.com/product/md/%EB%B9%84%EB%B9%84%EA%B3%A0%20%EC%8A%A4%ED%8C%B8%EB%93%AC%EB%BF%8D%EB%B6%80%EB%8C%80%EC%B0%8C%EA%B0%9C%20460G%20X%204.jpg",
+      "link": ""
     },
-    't2-08': {
-      img: 'https://image.cocodalin.com/product/md/%ED%96%87%EB%B0%98%EC%9D%B4%EC%B2%9C%EC%8C%80%EB%B0%A5210G_X_18.jpg',
-      link: 'https://www.cocodalin.com/product/654'
+    "t1-14": {
+      "img": "https://image.cocodalin.com/product/md/%EB%B9%84%EB%B9%84%EA%B3%A0%EB%82%A8%EB%8F%84%EB%96%A1%EA%B0%88%EB%B9%84900G.jpg",
+      "link": ""
     },
-    't2-06': {
-      img: 'https://image.cocodalin.com/product/md/%EB%86%8D%EC%8B%AC%EC%9C%A1%EA%B0%9C%EC%9E%A5%EC%82%AC%EB%B0%9C%EB%A9%B486GX24.jpg',
-      link: 'https://www.cocodalin.com/product/358'
+    "t1-15": {
+      "img": "https://image.cocodalin.com/product/md/%EC%A2%85%EA%B0%80%EC%A7%91%20%ED%8F%AC%EA%B8%B0%EA%B9%80%EC%B9%98%203KG_1.jpg",
+      "link": ""
     },
-    't2-09': {
-      img: 'https://image.cocodalin.com/product/md/%ED%99%A9%EA%B8%88%ED%96%A5(3KG)%20%EC%9B%90%EC%82%B0%EC%A7%80_%EA%B5%AD%EB%82%B4%EC%82%B0.jpg',
-      link: 'https://www.cocodalin.com/product/8361'
+    "t2-04": {
+      "img": "https://image.cocodalin.com/product/md/%EC%82%BC%EC%A7%84%EC%96%B4%EB%AC%B5%201953%20%EC%88%9C%EC%82%B4%EB%B0%94%20560G%20(7%EC%9E%85%EC%84%B8%ED%8A%B8).jpg",
+      "link": ""
     },
-    't2-10': {
-      img: 'https://image.cocodalin.com/product/md/%EB%AF%B8%EB%8B%88%20%EB%8C%80%EC%B6%94%ED%86%A0%EB%A7%88%ED%86%A0_2_2KG.jpg',
-      link: 'https://www.cocodalin.com/product/2671'
+    "t2-05": {
+      "img": "https://image.cocodalin.com/product/md/%EB%86%8D%EC%8B%AC%20%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%A7%9C%ED%8C%8C%EA%B2%8C%ED%8B%B0%20140G%20X%2020.jpg",
+      "link": ""
+    },
+    "t2-07": {
+      "img": "https://image.cocodalin.com/product/md/%EB%86%8D%EC%8B%AC%20%EC%83%88%EC%9A%B0%ED%83%95%EB%A9%B4_%ED%8A%80%EA%B9%80%EC%9A%B0%EB%8F%99%20115G%20X8_111G%20X%208.jpg",
+      "link": ""
+    },
+    "t2-11": {
+      "img": "https://image.cocodalin.com/product/md/MAXIM%EC%B9%B4%EB%88%84%EB%AF%B8%EB%8B%88170CT.jpg",
+      "link": ""
+    },
+    "t2-13": {
+      "img": "https://image.cocodalin.com/product/md/%EC%98%A4%EB%A6%AC%EC%98%A8%20%EA%BC%AC%EB%B6%81%EC%B9%A9%20%EB%A7%A4%EC%BD%A4%ED%95%9C%20%EB%A7%9B%20780G%20_%2065G%20X%2012.jpg",
+      "link": ""
+    },
+    "t2-14": {
+      "img": "https://image.cocodalin.com/product/md/CAMPFIRE%20%EB%A7%88%EC%8B%9C%EB%A9%9C%EB%A1%9C%201KG.jpg",
+      "link": ""
+    },
+    "t2-15": {
+      "img": "https://image.cocodalin.com/product/md/%EC%98%A4%EB%A6%AC%EC%98%A8%20%EC%98%A4%EC%A7%95%EC%96%B4_%EB%95%85%EC%BD%A9%EA%B0%95%EC%A0%95%20_%201,485G%20_%209PK%20_%209PK.jpg",
+      "link": ""
+    },
+    "t1-16": {
+      "img": "https://image.cocodalin.com/product/md/C-WEED%20%EA%B0%AF%EB%B2%8C%20%EC%9E%AC%EB%9E%98%EA%B9%80%205G%20X%2030.jpg",
+      "link": ""
+    },
+    "t1-18": {
+      "img": "https://image.cocodalin.com/product/md/%EC%B2%AD%EC%A0%95%EC%9B%90%20%EC%88%9C%EC%B0%BD%20%EC%A0%80%EB%8B%B9%EC%B4%88%EA%B3%A0%EC%B6%94%EC%9E%A5%20950G%20X%202.jpg",
+      "link": ""
+    },
+    "t1-19": {
+      "img": "https://image.cocodalin.com/product/md/%EC%86%8C%EA%B8%88%EB%AF%B8%EC%8B%9D%20%EC%8B%A0%EC%95%88%EC%B2%9C%EC%9D%BC%EC%97%BC%EC%84%A0%EB%AC%BC%EC%84%B8%ED%8A%B8%201%ED%98%B8.jpg",
+      "link": ""
+    },
+    "t1-20": {
+      "img": "https://image.cocodalin.com/product/md/%ED%95%B4%EC%B0%AC%EB%93%A4%20%EA%B3%A0%EA%B8%B0%EC%A0%84%EC%9A%A9%EC%8C%88%EC%9E%A5%201KG%20X%202.jpg",
+      "link": ""
+    },
+    "t1-21": {
+      "img": "https://image.cocodalin.com/product/md/%EB%A1%AF%EB%8D%B0%EC%B9%A0%EC%84%B1%20%EB%B0%80%ED%82%A4%EC%8A%A4%EC%A0%9C%EB%A1%9C%20250ML%20X%2030%EC%BA%94.jpg",
+      "link": ""
+    },
+    "t1-22": {
+      "img": "https://image.cocodalin.com/product/md/%EC%BD%94%EC%B9%B4%EC%BD%9C%EB%9D%BC%EC%A0%9C%EB%A1%9C300MLX24%ED%8C%A9.jpg",
+      "link": ""
+    },
+    "t1-23": {
+      "img": "https://image.cocodalin.com/product/md/%EC%BD%94%EC%B9%B4%EC%BD%9C%EB%9D%BC%20%EA%B0%88%EC%95%84%EB%A7%8C%EB%93%A0%EB%B0%B0%20340ML%20X%2024.jpg",
+      "link": ""
+    },
+    "t1-24": {
+      "img": "https://image.cocodalin.com/product/md/%EC%84%9C%EC%A0%95%EC%98%A5%EC%9D%98%20%EB%8A%90%EB%A6%B0%EB%B6%80%EC%97%8C%20%EB%8A%90%EB%A6%B0%EC%8B%9D%ED%98%9C%201000ML%20X%204.jpg",
+      "link": ""
+    },
+    "t2-19": {
+      "img": "https://image.cocodalin.com/product/md/%ED%97%88%EC%89%AC%20%EC%B4%88%EC%BD%9C%EB%A6%BF%EB%93%9C%EB%A7%81%ED%81%AC%20235ML%20X%2027.jpg",
+      "link": ""
+    },
+    "t2-20": {
+      "img": "https://image.cocodalin.com/product/md/%EB%B0%B0%EC%8A%A4%ED%82%A8%EB%9D%BC%EB%B9%88%EC%8A%A4%20%EB%94%B8%EA%B8%B0%EB%A7%9B%20%EC%9A%B0%EC%9C%A0%20190ML%20X%2024.jpg",
+      "link": ""
+    },
+    "t2-21": {
+      "img": "https://image.cocodalin.com/product/md/%EC%84%9C%EC%9A%B8%EC%9A%B0%EC%9C%A0%20A2_%20%EC%9A%B0%EC%9C%A0%202.3L.jpg",
+      "link": ""
+    },
+    "t1-27": {
+      "img": "https://image.cocodalin.com/product/md/%EB%A7%88%EB%AF%B8%EC%86%90%20%EA%B3%A0%EB%AC%B4%EC%9E%A5%EA%B0%91%20%EB%8C%80%ED%98%959%20%20%EB%98%90%EB%8A%94%20%EC%A4%91%ED%98%9512.jpg",
+      "link": ""
+    },
+    "t1-28": {
+      "img": "https://image.cocodalin.com/product/md/KIRKLAND%20SIGNATURE%20%EC%95%8C%EB%A3%A8%EB%AF%B8%EB%8A%84%20%EC%BF%A0%ED%82%B9%ED%98%B8%EC%9D%BC%2030CM%20X%20304M.jpg",
+      "link": ""
+    },
+    "t1-02": {
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Allium_fistulosum_2.JPG/330px-Allium_fistulosum_2.JPG?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "link": ""
+    },
+    "t1-05": {
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Perilla_frutescens%27_foliage.jpg/330px-Perilla_frutescens%27_foliage.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "link": ""
+    },
+    "t1-06": {
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Go_choo.jpg/330px-Go_choo.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "link": ""
+    },
+    "t1-10": {
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Allium_microdictyon_80068473.jpg/330px-Allium_microdictyon_80068473.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "link": ""
+    },
+    "t1-17": {
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Insalata_lollo_bionda.jpg/330px-Insalata_lollo_bionda.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "link": ""
+    },
+    "t1-25": {
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Makgeolli_01.jpg/330px-Makgeolli_01.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "link": ""
+    },
+    "t2-22": {
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Yakult_drink.jpg/330px-Yakult_drink.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "link": ""
+    },
+    "t1-29": {
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Ice_cubes_openphoto.jpg/330px-Ice_cubes_openphoto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "link": ""
+    },
+    "t1-26": {
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Soju.jpg/330px-Soju.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "link": ""
+    },
+    "t1-11": {
+      "img": "https://image.cocodalin.com/product/md/%EB%AA%A8%EB%91%A0%ED%9A%8C%20%EC%9B%90%EC%82%B0%EC%A7%80_%EB%B3%84%EB%8F%84%ED%91%9C%EA%B8%B0%20KG%EB%8B%B9%20%EB%8B%A8%EA%B0%80.jpg",
+      "link": "https://www.cocodalin.com/product/9132"
+    },
+    "t2-23": {
+      "img": "https://image.cocodalin.com/product/md/%EC%97%B0%EC%96%B4%20(%EC%96%91%EC%8B%9D)%20%EC%9B%90%EC%82%B0%EC%A7%80_%EB%85%B8%EB%A5%B4%EC%9B%A8%EC%9D%B4%20KG%EB%8B%B9%EB%8B%A8%EA%B0%80.jpg",
+      "link": "https://www.cocodalin.com/product/1924"
+    },
+    "t2-01": {
+      "img": "https://image.cocodalin.com/product/md/%EB%B6%80%EC%9C%84%EB%AA%85_%EB%AA%A9%EC%8B%AC%20%EB%A1%9C%EC%8A%A4%EC%9A%A9%20%EC%9B%90%EC%82%B0%EC%A7%80_%EA%B5%AD%EC%82%B0%EB%83%89%EC%9E%A5%EB%8F%88%EC%9C%A1.jpg",
+      "link": "https://www.cocodalin.com/product/2715"
+    },
+    "t2-02": {
+      "img": "https://image.cocodalin.com/product/md/%EB%B6%80%EC%9C%84%EB%AA%85__%EC%82%BC%EA%B2%B9%EC%82%B4_%EB%A1%9C%EC%8A%A4%EC%9A%A9_%EC%9B%90%EC%82%B0%EC%A7%80_%EB%AF%B8%EA%B5%AD%EB%83%89%EC%9E%A5%EB%8F%88%EC%9C%A1.jpg",
+      "link": "https://www.cocodalin.com/product/3575"
+    },
+    "t2-03": {
+      "img": "https://image.cocodalin.com/product/md/%EB%B6%80%EC%9C%84%EB%AA%85_%EC%82%BC%EA%B2%B9%EC%82%B4%20%EC%9B%90%EC%82%B0%EC%A7%80_%EA%B5%AD%EC%82%B0%EB%83%89%EC%9E%A5%EB%8F%88%EC%9C%A1%20KG%EB%8B%B9%EB%8B%A8%EA%B0%80.jpg",
+      "link": "https://www.cocodalin.com/product/3840"
+    },
+    "t2-16": {
+      "img": "https://image.cocodalin.com/product/md/CASS%20%EC%BA%94%EB%A7%A5%EC%A3%BC%20472ML%20X%2020%EC%BA%94.jpg",
+      "link": "https://www.cocodalin.com/product/11238"
+    },
+    "t2-17": {
+      "img": "https://image.cocodalin.com/product/md/%ED%95%98%EC%9D%B4%ED%8A%B8%EC%A7%84%EB%A1%9C%20%ED%86%A0%EB%8B%89%EC%9B%8C%ED%84%B0%20%ED%94%8C%EB%A0%88%EC%9D%B8%20600ML%20X%2015PET.jpg",
+      "link": "https://www.cocodalin.com/product/5318"
+    },
+    "t2-18": {
+      "img": "https://image.cocodalin.com/product/md/JIM%20BEAM%20%EB%B2%84%EB%B2%88%EC%9C%84%EC%8A%A4%ED%82%A4%201L.jpg",
+      "link": "https://www.cocodalin.com/product/9509"
+    },
+    "t2-08": {
+      "img": "https://image.cocodalin.com/product/md/%ED%96%87%EB%B0%98%EC%9D%B4%EC%B2%9C%EC%8C%80%EB%B0%A5210G_X_18.jpg",
+      "link": "https://www.cocodalin.com/product/654"
+    },
+    "t2-06": {
+      "img": "https://image.cocodalin.com/product/md/%EB%86%8D%EC%8B%AC%EC%9C%A1%EA%B0%9C%EC%9E%A5%EC%82%AC%EB%B0%9C%EB%A9%B486GX24.jpg",
+      "link": "https://www.cocodalin.com/product/358"
+    },
+    "t2-09": {
+      "img": "https://image.cocodalin.com/product/md/%ED%99%A9%EA%B8%88%ED%96%A5(3KG)%20%EC%9B%90%EC%82%B0%EC%A7%80_%EA%B5%AD%EB%82%B4%EC%82%B0.jpg",
+      "link": "https://www.cocodalin.com/product/8361"
+    },
+    "t2-10": {
+      "img": "https://image.cocodalin.com/product/md/%EB%AF%B8%EB%8B%88%20%EB%8C%80%EC%B6%94%ED%86%A0%EB%A7%88%ED%86%A0_2_2KG.jpg",
+      "link": "https://www.cocodalin.com/product/2671"
+    },
+    "t2-12": {
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/4003_-_Zermatt_-_Restaurant_Weisshorn.JPG/330px-4003_-_Zermatt_-_Restaurant_Weisshorn.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "link": ""
     }
   };
 
