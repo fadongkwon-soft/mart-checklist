@@ -1148,10 +1148,9 @@
   <!-- HERO -->
   <header class="hero" id="heroHeader">
     <div class="hero-top">
-      <h1>장보기 공동 체크리스트 <span class="ver-badge">v3</span></h1>
+      <h1>장보기 공동 체크리스트 <span class="ver-badge">v4</span></h1>
       <div class="hero-actions">
-        <button type="button" class="hdr-btn" id="nickBtn" title="내 이름 설정">👤 <span id="nickLabel">이름설정</span></button>
-        <button type="button" class="hdr-btn" id="openSyncBtn">☁ 공동편집</button>
+        <button type="button" class="hdr-btn" id="nickBtn" title="가족 선택">👤 <span id="nickLabel">가족선택</span></button>
       </div>
     </div>
     <p class="hero-sub">Team 1(하나로/이마트) · Team 2(트레이더스/코스트코) 역할 분담</p>
@@ -2000,7 +1999,7 @@
     addItemBtn.textContent = isT2 ? '+ Team 2 품목 추가' : '+ Team 1 품목 추가';
 
     var nick = getNick();
-    nickLabel.textContent = nick || '이름설정';
+    nickLabel.textContent = nick || '가족선택';
 
     var deletedCount = state.items.filter(function (x) { return x.deleted; }).length;
     trashCount.textContent = deletedCount;
@@ -2644,7 +2643,19 @@
     nickDialog.showModal();
   }
 
-  document.getElementById('openSyncBtn').addEventListener('click', openSyncModal);
+  // Secret 5-tap trigger on sync status text for admin sync settings
+  var syncTapCount = 0;
+  var syncTapTimer = null;
+  document.querySelector('.sync-status').addEventListener('click', function () {
+    syncTapCount++;
+    clearTimeout(syncTapTimer);
+    if (syncTapCount >= 5) {
+      syncTapCount = 0;
+      openSyncModal();
+    } else {
+      syncTapTimer = setTimeout(function () { syncTapCount = 0; }, 1500);
+    }
+  });
   document.getElementById('nickBtn').addEventListener('click', openNickModal);
 
   familyGrid.addEventListener('click', function (e) {
