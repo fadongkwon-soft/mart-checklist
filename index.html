@@ -163,6 +163,54 @@
     margin-bottom: 10px;
   }
 
+  /* Budget summary strip in header */
+  .budget-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+
+  .budget-box {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9px;
+    padding: 6px 7px;
+    text-align: center;
+  }
+
+  .budget-box.total {
+    background: rgba(0, 0, 0, 0.24);
+    border-color: rgba(255, 255, 255, 0.34);
+  }
+
+  .budget-lbl {
+    display: block;
+    font-size: 0.66rem;
+    color: rgba(255, 255, 255, 0.82);
+    white-space: nowrap;
+  }
+
+  .budget-val {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+
+  .budget-sub {
+    display: block;
+    font-size: 0.63rem;
+    color: #A7F3D0;
+    white-space: nowrap;
+  }
+
+  .hero.team2-active .budget-sub {
+    color: #FDE68A;
+  }
+
   /* Overall progress */
   .progress-wrap {
     background: rgba(0, 0, 0, 0.22);
@@ -528,6 +576,24 @@
     background: var(--t2);
   }
 
+  .cat-stat-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .cat-subtotal {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--t1-dark);
+    white-space: nowrap;
+  }
+
+  .cat-card.t2 .cat-subtotal {
+    color: var(--t2-dark);
+  }
+
   .cat-stat {
     font-size: 0.74rem;
     font-weight: 700;
@@ -656,6 +722,22 @@
   .item-row.checked .item-qty {
     background: #ECEFEF;
     color: #8B9B99;
+  }
+
+  .item-price {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #465755;
+    background: #F0F3F2;
+    padding: 1px 6px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .item-row.checked .item-price {
+    color: #9AA7A5;
+    text-decoration: line-through;
   }
 
   .item-note {
@@ -1148,12 +1230,27 @@
   <!-- HERO -->
   <header class="hero" id="heroHeader">
     <div class="hero-top">
-      <h1>장보기 공동 체크리스트 <span class="ver-badge">v6</span></h1>
+      <h1>장보기 공동 체크리스트 <span class="ver-badge">v7</span></h1>
       <div class="hero-actions">
         <button type="button" class="hdr-btn" id="nickBtn" title="가족 선택">👤 <span id="nickLabel">가족선택</span></button>
       </div>
     </div>
     <p class="hero-sub">Team 1(하나로/이마트) · Team 2(트레이더스/코스트코) 역할 분담</p>
+    <div class="budget-strip" aria-label="예상 금액 요약">
+      <div class="budget-box">
+        <span class="budget-lbl">Team 1 합계</span>
+        <strong class="budget-val" id="sumTeam1">0원</strong>
+      </div>
+      <div class="budget-box">
+        <span class="budget-lbl">Team 2 합계</span>
+        <strong class="budget-val" id="sumTeam2">0원</strong>
+      </div>
+      <div class="budget-box total">
+        <span class="budget-lbl">전체 합계</span>
+        <strong class="budget-val" id="sumTotal">0원</strong>
+        <span class="budget-sub" id="sumPerFamily">가족당 0원</span>
+      </div>
+    </div>
     <div class="progress-wrap">
       <div class="progress-head">
         <span id="progressLabel">전체 진행률</span>
@@ -1261,9 +1358,15 @@
         <label for="fName">품목명</label>
         <input type="text" id="fName" class="inp" placeholder="예: 깻잎, 삼겹살" required>
       </div>
-      <div class="field">
-        <label for="fQty">수량 / 규격</label>
-        <input type="text" id="fQty" class="inp" placeholder="예: 2봉, 1박스, 3팩">
+      <div class="field-row">
+        <div class="field">
+          <label for="fQty">수량 / 규격</label>
+          <input type="text" id="fQty" class="inp" placeholder="예: 2봉, 1박스, 3팩">
+        </div>
+        <div class="field">
+          <label for="fPrice">예상 가격 (원)</label>
+          <input type="number" id="fPrice" class="inp" min="0" step="100" inputmode="numeric" placeholder="예: 12000">
+        </div>
       </div>
       <div class="field">
         <label for="fNote">메모 (선택)</label>
@@ -1684,6 +1787,53 @@
     }
   };
 
+  // Estimated market prices (KRW) per item ID (editable in Edit modal & synced via note tag)
+  var DEFAULT_PRICES = {
+    // Team 1 - 신선 채소 / 쌈 / 과일 (소량)
+    't1-01': 3500, 't1-02': 5000, 't1-03': 6000, 't1-04': 3500, 't1-05': 2000,
+    't1-06': 4000, 't1-07': 3500, 't1-08': 5000, 't1-09': 8000, 't1-10': 4500,
+    // Team 1 - 간편식 / 반찬 / 어묵
+    't1-12': 14000, 't1-13': 11000, 't1-14': 9000, 't1-15': 15000, 't2-04': 20000,
+    // Team 1 - 소량 컵라면 / 간식 / 커피
+    't2-05': 5500, 't2-07': 7500, 't2-11': 7500, 't2-12': 3000, 't2-13': 5500, 't2-14': 4500, 't2-15': 4500,
+    // Team 1 - 양념 / 소스 / 김
+    't1-16': 4000, 't1-17': 3000, 't1-18': 2500, 't1-19': 3000, 't1-20': 3500,
+    // Team 1 - 소량 음료 / 유제품 / 주류
+    't1-21': 2500, 't1-22': 3000, 't1-23': 3000, 't1-24': 3000, 't1-25': 5400,
+    't1-26': 3200, 't2-19': 4400, 't2-20': 2200, 't2-21': 2000, 't2-22': 3300,
+    // Team 1 - 생활용품 / 기타
+    't1-27': 3000, 't1-28': 3000, 't1-29': 8000, 'u-mxyne7h8-o7pi': 12000,
+    // Team 2 - 코스트코 정육 / 수산 (핵심)
+    't1-11': 75000, 't2-23': 42000, 't2-01': 48000, 't2-02': 39500, 't2-03': 45000,
+    // Team 2 - 코스트코 대용량 주류 / 음료
+    't2-16': 29000, 't2-17': 12500, 't2-18': 32000,
+    // Team 2 - 코스트코 대용량 즉석밥 / 컵라면 / 과일
+    't2-08': 19000, 't2-06': 18000, 't2-09': 25000, 't2-10': 12000
+  };
+
+  function getItemPrice(it) {
+    var m = String(it.note || '').match(/\[₩(\d+)\]/);
+    if (m) return parseInt(m[1], 10) || 0;
+    return DEFAULT_PRICES[it.id] || 0;
+  }
+
+  function stripPriceTag(note) {
+    return String(note || '').replace(/\s*\[₩\d+\]\s*/g, ' ').trim();
+  }
+
+  function encodeNoteWithPrice(cleanNote, priceNum, itemId) {
+    var base = stripPriceTag(cleanNote);
+    var p = Math.max(0, Math.round(Number(priceNum) || 0));
+    var def = DEFAULT_PRICES[itemId] || 0;
+    if (p === def && !/\S/.test(base) && def > 0) return '';
+    if (p === def && def > 0) return base;
+    return (base ? base + ' ' : '') + '[₩' + p + ']';
+  }
+
+  function fmtWon(n) {
+    return (Math.round(Number(n) || 0)).toLocaleString('ko-KR') + '원';
+  }
+
   // Apps Script template for 1-minute Google Sheets real-time sync
   var GAS_TEMPLATE = [
     "const SHEET_NAME = 'Checklist';",
@@ -1786,6 +1936,10 @@
   var progressLabel = document.getElementById('progressLabel');
   var progressCount = document.getElementById('progressCount');
   var progressFill = document.getElementById('progressFill');
+  var sumTeam1El = document.getElementById('sumTeam1');
+  var sumTeam2El = document.getElementById('sumTeam2');
+  var sumTotalEl = document.getElementById('sumTotal');
+  var sumPerFamilyEl = document.getElementById('sumPerFamily');
   var countTeam1 = document.getElementById('count-team1');
   var countTeam2 = document.getElementById('count-team2');
   var listTeam1 = document.getElementById('list-team1');
@@ -1818,6 +1972,7 @@
   var fCat = document.getElementById('fCat');
   var fName = document.getElementById('fName');
   var fQty = document.getElementById('fQty');
+  var fPrice = document.getElementById('fPrice');
   var fNote = document.getElementById('fNote');
   var deleteItemBtn = document.getElementById('deleteItemBtn');
   var catSuggestions = document.getElementById('catSuggestions');
@@ -1987,6 +2142,14 @@
     countTeam1.textContent = t1Done + '/' + t1.length;
     countTeam2.textContent = t2Done + '/' + t2.length;
 
+    var t1Sum = t1.reduce(function (acc, x) { return acc + getItemPrice(x); }, 0);
+    var t2Sum = t2.reduce(function (acc, x) { return acc + getItemPrice(x); }, 0);
+    var grandSum = t1Sum + t2Sum;
+    sumTeam1El.textContent = fmtWon(t1Sum);
+    sumTeam2El.textContent = fmtWon(t2Sum);
+    sumTotalEl.textContent = fmtWon(grandSum);
+    sumPerFamilyEl.textContent = '1/4 약 ' + fmtWon(Math.round(grandSum / 4 / 100) * 100);
+
     var curList = state.activeTeam === 'team1' ? t1 : t2;
     var curDone = state.activeTeam === 'team1' ? t1Done : t2Done;
     var totalDone = t1Done + t2Done;
@@ -2066,12 +2229,13 @@
       byCat[it.cat].push(it);
     });
 
-    // Also compute total category counts (ignoring filter) for clear header badge
+    // Also compute total category counts & subtotals (ignoring filter) for clear header badge
     var catTotals = {};
     state.items.forEach(function (it) {
       if (it.deleted || it.team !== teamKey) return;
-      if (!catTotals[it.cat]) catTotals[it.cat] = { done: 0, total: 0 };
+      if (!catTotals[it.cat]) catTotals[it.cat] = { done: 0, total: 0, sum: 0 };
       catTotals[it.cat].total++;
+      catTotals[it.cat].sum += getItemPrice(it);
       if (it.checked) catTotals[it.cat].done++;
     });
 
@@ -2079,18 +2243,23 @@
     var html = '';
     catOrder.forEach(function (cat) {
       var rows = byCat[cat];
-      var stat = catTotals[cat] || { done: 0, total: rows.length };
+      var stat = catTotals[cat] || { done: 0, total: rows.length, sum: 0 };
       var allDone = stat.total > 0 && stat.done === stat.total;
 
       html += '<section class="cat-card' + (isT2 ? ' t2' : '') + '">';
       html += '<div class="cat-head">';
       html += '<h2 class="cat-title"><span class="cat-bar"></span>' + esc(cat) + '</h2>';
+      html += '<div class="cat-stat-group">';
+      if (stat.sum > 0) html += '<span class="cat-subtotal">소계 ' + fmtWon(stat.sum) + '</span>';
       html += '<span class="cat-stat' + (allDone ? ' done' : '') + '">' + stat.done + ' / ' + stat.total + '</span>';
+      html += '</div>';
       html += '</div>';
       html += '<ul class="item-list">';
 
       rows.forEach(function (it) {
         var media = PRODUCT_MEDIA[it.id] || null;
+        var price = getItemPrice(it);
+        var cleanNote = stripPriceTag(it.note);
         html += '<li class="item-row' + (it.checked ? ' checked' : '') + '" data-id="' + esc(it.id) + '">';
         html += '<label class="item-check-label">';
         html += '<input type="checkbox" class="item-checkbox" data-toggle="' + esc(it.id) + '"' + (it.checked ? ' checked' : '') + '>';
@@ -2098,8 +2267,9 @@
         html += '<span class="item-top">';
         html += '<span class="item-name">' + esc(it.name) + '</span>';
         if (it.qty) html += '<span class="item-qty">' + esc(it.qty) + '</span>';
+        if (price > 0) html += '<span class="item-price">' + fmtWon(price) + '</span>';
         html += '</span>';
-        if (it.note) html += '<span class="item-note" style="display:block;">※ ' + esc(it.note) + '</span>';
+        if (cleanNote) html += '<span class="item-note" style="display:block;">※ ' + esc(cleanNote) + '</span>';
         if (it.checked && it.updatedBy) {
           html += '<span class="item-meta"><span class="by-tag">✓ ' + esc(it.updatedBy) + '</span></span>';
         }
@@ -2436,7 +2606,8 @@
       fCat.value = it.cat;
       fName.value = it.name;
       fQty.value = it.qty;
-      fNote.value = it.note;
+      fPrice.value = getItemPrice(it) || '';
+      fNote.value = stripPriceTag(it.note);
       deleteItemBtn.hidden = false;
     } else {
       itemDialogTitle.textContent = '새 품목 추가';
@@ -2446,6 +2617,7 @@
       fCat.value = '';
       fName.value = '';
       fQty.value = '1개';
+      fPrice.value = '';
       fNote.value = '';
       deleteItemBtn.hidden = true;
     }
@@ -2471,22 +2643,23 @@
         it.cat = fCat.value.trim() || '기타';
         it.name = name;
         it.qty = fQty.value.trim();
-        it.note = fNote.value.trim();
-        it.updatedBy = nick;
+        it.note = encodeNoteWithPrice(fNote.value.trim(), fPrice.value, it.id);
+        it.updatedBy = it.checked ? nick : '';
         it.updatedAt = now;
         it.dirty = true;
       }
       showToast('품목을 수정했습니다');
     } else {
+      var newId = makeId();
       state.items.push({
-        id: makeId(),
+        id: newId,
         team: fTeam.value === 'team2' ? 'team2' : 'team1',
         cat: fCat.value.trim() || '기타',
         name: name,
         qty: fQty.value.trim(),
-        note: fNote.value.trim(),
+        note: encodeNoteWithPrice(fNote.value.trim(), fPrice.value, newId),
         checked: false,
-        updatedBy: nick,
+        updatedBy: '',
         deleted: false,
         updatedAt: now,
         dirty: true
