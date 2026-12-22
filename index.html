@@ -673,6 +673,11 @@
     margin-top: 1px;
   }
 
+  .item-actions-row {
+    display: flex;
+    gap: 4px;
+  }
+
   .item-move-btn {
     border: 1px solid var(--t2-bd);
     background: var(--t2-bg);
@@ -684,6 +689,7 @@
     font-family: inherit;
     cursor: pointer;
     white-space: nowrap;
+    width: 100%;
   }
 
   .item-move-btn.to-t1 {
@@ -697,17 +703,35 @@
   }
 
   .item-edit-btn {
-    flex-shrink: 0;
+    flex: 1;
     border: 1px solid var(--border);
     background: var(--card-soft);
     color: var(--muted);
     border-radius: 8px;
-    padding: 4px 8px;
-    font-size: 0.72rem;
+    padding: 4px 7px;
+    font-size: 0.71rem;
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
     white-space: nowrap;
+  }
+
+  .item-del-btn {
+    flex: 1;
+    border: 1px solid #F3C4C4;
+    background: var(--danger-bg);
+    color: var(--danger);
+    border-radius: 8px;
+    padding: 4px 7px;
+    font-size: 0.71rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .item-del-btn:active {
+    opacity: 0.78;
   }
 
   .item-edit-btn:hover {
@@ -1786,8 +1810,10 @@
         } else {
           html += '<button type="button" class="item-move-btn to-t1" data-move="' + esc(it.id) + '" title="Team 1(마트)로 넘기기">← T1로</button>';
         }
+        html += '<div class="item-actions-row">';
         html += '<button type="button" class="item-edit-btn" data-edit="' + esc(it.id) + '">수정</button>';
-        html += '</div>';
+        html += '<button type="button" class="item-del-btn" data-del="' + esc(it.id) + '">삭제</button>';
+        html += '</div></div>';
         html += '</li>';
       });
 
@@ -1976,6 +2002,22 @@
         renderAll();
         schedulePush();
         showToast('"' + mit.name + '" → ' + (nextTeam === 'team2' ? 'Team 2(코스트코)' : 'Team 1(마트)') + '로 이동');
+      }
+      return;
+    }
+    var delBtn = e.target.closest('[data-del]');
+    if (delBtn) {
+      var did = delBtn.dataset.del;
+      var dit = state.items.find(function (x) { return x.id === did; });
+      if (dit && confirm('"' + dit.name + '" 품목을 삭제할까요?')) {
+        dit.deleted = true;
+        dit.updatedBy = getNick();
+        dit.updatedAt = new Date().toISOString();
+        dit.dirty = true;
+        saveItems();
+        renderAll();
+        schedulePush();
+        showToast('"' + dit.name + '" 품목을 삭제했습니다');
       }
       return;
     }
