@@ -1086,6 +1086,37 @@
     padding: 0 12px;
   }
 
+  .family-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .family-btn {
+    height: 54px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--card-soft);
+    color: var(--text);
+    font-size: 0.98rem;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.14s, border-color 0.14s, color 0.14s;
+  }
+
+  .family-btn:hover, .family-btn:active {
+    background: var(--t1-bg);
+    border-color: var(--t1);
+    color: var(--t1-dark);
+  }
+
+  .family-btn.selected {
+    background: var(--t1);
+    border-color: var(--t1);
+    color: #FFFFFF;
+  }
+
   /* Toast */
   .toast {
     position: fixed;
@@ -1117,7 +1148,7 @@
   <!-- HERO -->
   <header class="hero" id="heroHeader">
     <div class="hero-top">
-      <h1>장보기 공동 체크리스트 <span class="ver-badge">v2</span></h1>
+      <h1>장보기 공동 체크리스트 <span class="ver-badge">v3</span></h1>
       <div class="hero-actions">
         <button type="button" class="hdr-btn" id="nickBtn" title="내 이름 설정">👤 <span id="nickLabel">이름설정</span></button>
         <button type="button" class="hdr-btn" id="openSyncBtn">☁ 공동편집</button>
@@ -1299,27 +1330,26 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- FIRST-VISIT NICKNAME MODAL -->
+<!-- FIRST-VISIT FAMILY SELECT MODAL -->
 <dialog id="nickDialog" aria-labelledby="nickDialogTitle">
   <div class="dlg-head">
-    <h2 id="nickDialogTitle">👤 이름 설정</h2>
+    <h2 id="nickDialogTitle">👨‍👩‍👧‍👦 우리 가족 선택</h2>
     <button type="button" class="dlg-close" data-close="nickDialog" aria-label="닫기">✕</button>
   </div>
-  <form id="nickForm">
-    <div class="dlg-body">
-      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;line-height:1.5;">
-        누가 어떤 품목을 담았는지 팀원들과 함께 볼 수 있도록 이름을 입력해 주세요.
-      </p>
-      <div class="field" style="margin-bottom:0;">
-        <label for="nickModalInput">내 이름 (닉네임)</label>
-        <input type="text" id="nickModalInput" class="inp" placeholder="예: 아빠, 민수, 지영" maxlength="16" autocomplete="name">
-      </div>
+  <div class="dlg-body">
+    <p style="font-size:0.84rem;color:var(--muted);margin-bottom:13px;line-height:1.5;">
+      누가 담았는지 함께 볼 수 있도록 가족을 선택해 주세요.
+    </p>
+    <div class="family-grid" id="familyGrid">
+      <button type="button" class="family-btn" data-family="진헌이네">진헌이네</button>
+      <button type="button" class="family-btn" data-family="류민이네">류민이네</button>
+      <button type="button" class="family-btn" data-family="서현이네">서현이네</button>
+      <button type="button" class="family-btn" data-family="민준이네">민준이네</button>
     </div>
-    <div class="dlg-foot">
-      <button type="button" class="btn" id="nickSkipBtn">건너뛰기</button>
-      <button type="submit" class="btn primary">저장하고 시작</button>
-    </div>
-  </form>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" class="btn" id="nickSkipBtn">나중에 선택</button>
+  </div>
 </dialog>
 
 <!-- TRASH / RESTORE MODAL -->
@@ -2603,27 +2633,29 @@
   }
 
   var nickDialog = document.getElementById('nickDialog');
-  var nickForm = document.getElementById('nickForm');
-  var nickModalInput = document.getElementById('nickModalInput');
+  var familyGrid = document.getElementById('familyGrid');
   var nickSkipBtn = document.getElementById('nickSkipBtn');
 
   function openNickModal() {
-    nickModalInput.value = getNick();
+    var cur = getNick();
+    familyGrid.querySelectorAll('.family-btn').forEach(function (b) {
+      b.classList.toggle('selected', b.dataset.family === cur);
+    });
     nickDialog.showModal();
-    setTimeout(function () { nickModalInput.focus(); }, 60);
   }
 
   document.getElementById('openSyncBtn').addEventListener('click', openSyncModal);
   document.getElementById('nickBtn').addEventListener('click', openNickModal);
 
-  nickForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var val = nickModalInput.value.trim();
+  familyGrid.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-family]');
+    if (!btn) return;
+    var val = btn.dataset.family;
     localStorage.setItem(NICK_KEY, val);
     localStorage.setItem(NICK_PROMPTED_KEY, '1');
     updateHeaderAndCounts();
     nickDialog.close();
-    showToast(val ? '👤 "' + val + '"(으)로 설정했습니다' : '이름 없이 시작합니다');
+    showToast('👨‍👩‍👧‍👦 ' + val + '로 설정했습니다');
   });
 
   nickSkipBtn.addEventListener('click', function () {
